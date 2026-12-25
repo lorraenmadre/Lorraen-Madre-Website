@@ -1,9 +1,9 @@
 // GET /api/cron-daily — Vercel cron. Auto deposits for every family that turned them on.
 import { timingSafeEqual } from 'node:crypto';
-import { route, requireConfigured, bearerToken, nyToday, HttpError } from './_lib/http.js';
-import { env } from './_lib/env.js';
-import { getAdmin, dbError } from './_lib/supabase.js';
-import { runDay } from './_lib/run-day.js';
+import { route, requireConfigured, bearerToken, nyToday, HttpError } from '../_lib/http.js';
+import { env } from '../_lib/env.js';
+import { getAdmin, dbError } from '../_lib/supabase.js';
+import { runDay } from '../_lib/run-day.js';
 
 function sameSecret(a, b) {
   const x = Buffer.from(a);

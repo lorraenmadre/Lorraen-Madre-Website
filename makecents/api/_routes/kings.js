@@ -1,8 +1,8 @@
 // POST /api/kings (user) { familyId, king:'cash'|'credit'|'crypto', messages:[{role,content}] } — teaching chat.
-import { route, readBody, requireConfigured, HttpError, nyToday } from './_lib/http.js';
-import { env } from './_lib/env.js';
-import { requireUser, requireMember, dbError } from './_lib/supabase.js';
-import { KING_NAMES, cleanMessages, askKing } from './_lib/kings.js';
+import { route, readBody, requireConfigured, HttpError, nyToday } from '../_lib/http.js';
+import { env } from '../_lib/env.js';
+import { requireUser, requireMember, dbError } from '../_lib/supabase.js';
+import { KING_NAMES, cleanMessages, askKing } from '../_lib/kings.js';
 
 export default route(['POST'], async (req) => {
   requireConfigured(['supabase']);

@@ -1,7 +1,7 @@
 // POST /api/plaid-link-token (user) { familyId } — Plaid Link token (sandbox).
-import { route, readBody, requireConfigured } from './_lib/http.js';
-import { requireUser, requireMember } from './_lib/supabase.js';
-import { getPlaid, plaidError } from './_lib/plaid.js';
+import { route, readBody, requireConfigured } from '../_lib/http.js';
+import { requireUser, requireMember } from '../_lib/supabase.js';
+import { getPlaid, plaidError } from '../_lib/plaid.js';
 
 export default route(['POST'], async (req) => {
   requireConfigured(['supabase', 'plaid']);

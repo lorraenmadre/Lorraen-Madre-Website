@@ -1,7 +1,7 @@
 // POST /api/bot-results (bot token) { date, results:[{ house, amount_cents }] } — records results only; no money moves.
-import { route, readBody, requireConfigured, resolveDate, HttpError } from './_lib/http.js';
-import { requireBot } from './_lib/bot.js';
-import { dbError } from './_lib/supabase.js';
+import { route, readBody, requireConfigured, resolveDate, HttpError } from '../_lib/http.js';
+import { requireBot } from '../_lib/bot.js';
+import { dbError } from '../_lib/supabase.js';
 
 const LIMIT = 100_000_000; // +/- $1,000,000.00
 

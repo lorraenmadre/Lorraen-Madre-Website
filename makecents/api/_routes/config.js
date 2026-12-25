@@ -1,8 +1,8 @@
 // GET /api/config — public values and feature flags only. Never secrets.
-import { route } from './_lib/http.js';
-import { env, stripeKeyIsTest, plaidEnvIsSandbox } from './_lib/env.js';
-import { ensureSchema } from './_lib/migrate.js';
-import { startCents, monthlyCents } from './_lib/stripe.js';
+import { route } from '../_lib/http.js';
+import { env, stripeKeyIsTest, plaidEnvIsSandbox } from '../_lib/env.js';
+import { ensureSchema } from '../_lib/migrate.js';
+import { startCents, monthlyCents } from '../_lib/stripe.js';
 
 export default route(['GET'], async () => {
   const e = env();

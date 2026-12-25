@@ -1,8 +1,8 @@
 // GET /api/plaid-balances?familyId= (user) — read-only balances; access tokens never leave the server.
-import { route, requireConfigured, getQuery } from './_lib/http.js';
-import { requireUser, requireMember, dbError } from './_lib/supabase.js';
-import { getPlaid } from './_lib/plaid.js';
-import { decryptToken, tokenKey } from './_lib/token-crypto.js';
+import { route, requireConfigured, getQuery } from '../_lib/http.js';
+import { requireUser, requireMember, dbError } from '../_lib/supabase.js';
+import { getPlaid } from '../_lib/plaid.js';
+import { decryptToken, tokenKey } from '../_lib/token-crypto.js';
 
 export default route(['GET'], async (req) => {
   requireConfigured(['supabase', 'plaid']);

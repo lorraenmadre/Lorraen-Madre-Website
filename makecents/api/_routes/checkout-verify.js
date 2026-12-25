@@ -3,9 +3,9 @@
 // set plan 'founding' and, for a membership (subscription) session, store the
 // subscription: subscription_status 'active', stripe_customer_id, stripe_subscription_id.
 // Older one-time $22 sessions (mode 'payment') are still accepted.
-import { route, readBody, requireConfigured, HttpError, isUuid } from './_lib/http.js';
-import { requireUser, requireMember, dbError } from './_lib/supabase.js';
-import { getStripe, startCents, firstInvoiceCents, stripeId } from './_lib/stripe.js';
+import { route, readBody, requireConfigured, HttpError, isUuid } from '../_lib/http.js';
+import { requireUser, requireMember, dbError } from '../_lib/supabase.js';
+import { getStripe, startCents, firstInvoiceCents, stripeId } from '../_lib/stripe.js';
 
 export default route(['POST'], async (req) => {
   requireConfigured(['supabase', 'stripe']);

@@ -1,7 +1,7 @@
 // POST /api/bot-token (user, owner only) { familyId? } — new bot token, shown once.
-import { route, readBody, requireConfigured, HttpError, requireUuid } from './_lib/http.js';
-import { requireUser, requireMember, dbError } from './_lib/supabase.js';
-import { hashToken, newBotToken } from './_lib/bot.js';
+import { route, readBody, requireConfigured, HttpError, requireUuid } from '../_lib/http.js';
+import { requireUser, requireMember, dbError } from '../_lib/supabase.js';
+import { hashToken, newBotToken } from '../_lib/bot.js';
 
 export default route(['POST'], async (req) => {
   requireConfigured(['supabase']);

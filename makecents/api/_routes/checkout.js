@@ -2,10 +2,10 @@
 // Stripe TEST mode only. Creates a subscription Checkout Session:
 //   $2.00/month "makeCENTS membership" + one-time $22.00 "makeCENTS Home Economy start"
 //   (the one-time item is charged on the first invoice only). Returns { url }.
-import { route, readBody, requireConfigured, originOf, HttpError } from './_lib/http.js';
-import { env } from './_lib/env.js';
-import { requireUser, requireMember, dbError } from './_lib/supabase.js';
-import { getStripe, startCents, START_NAME, monthlyCents, MEMBERSHIP_NAME } from './_lib/stripe.js';
+import { route, readBody, requireConfigured, originOf, HttpError } from '../_lib/http.js';
+import { env } from '../_lib/env.js';
+import { requireUser, requireMember, dbError } from '../_lib/supabase.js';
+import { getStripe, startCents, START_NAME, monthlyCents, MEMBERSHIP_NAME } from '../_lib/stripe.js';
 
 const SOURCES = new Set(['wishopoly']);
 

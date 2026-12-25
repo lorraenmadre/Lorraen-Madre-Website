@@ -1,7 +1,7 @@
 // POST /api/run-day (user) { familyId, date? } — pay due bills and refresh targets, no deposit.
-import { route, readBody, requireConfigured, resolveDate } from './_lib/http.js';
-import { requireUser, requireMember } from './_lib/supabase.js';
-import { runDay } from './_lib/run-day.js';
+import { route, readBody, requireConfigured, resolveDate } from '../_lib/http.js';
+import { requireUser, requireMember } from '../_lib/supabase.js';
+import { runDay } from '../_lib/run-day.js';
 
 export default route(['POST'], async (req) => {
   requireConfigured(['supabase']);

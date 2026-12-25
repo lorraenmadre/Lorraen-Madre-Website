@@ -1,8 +1,8 @@
 // POST /api/plaid-exchange (user) { familyId, publicToken, institutionName } — stores the access token server-side only, encrypted (AES-256-GCM).
-import { route, readBody, requireConfigured, HttpError } from './_lib/http.js';
-import { requireUser, requireMember, dbError } from './_lib/supabase.js';
-import { getPlaid, plaidError } from './_lib/plaid.js';
-import { encryptToken, tokenKey } from './_lib/token-crypto.js';
+import { route, readBody, requireConfigured, HttpError } from '../_lib/http.js';
+import { requireUser, requireMember, dbError } from '../_lib/supabase.js';
+import { getPlaid, plaidError } from '../_lib/plaid.js';
+import { encryptToken, tokenKey } from '../_lib/token-crypto.js';
 
 export default route(['POST'], async (req) => {
   requireConfigured(['supabase', 'plaid']);

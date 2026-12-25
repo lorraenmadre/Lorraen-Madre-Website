@@ -1,6 +1,6 @@
 // POST /api/lead (public) { name, email, message, website } — demo requests. `website` is a honeypot.
-import { route, readBody, requireConfigured, HttpError } from './_lib/http.js';
-import { getAdmin, dbError } from './_lib/supabase.js';
+import { route, readBody, requireConfigured, HttpError } from '../_lib/http.js';
+import { getAdmin, dbError } from '../_lib/supabase.js';
 
 const EMAIL_RE = /^[^\s@<>()[\]\\,;:"]{1,64}@[A-Za-z0-9](?:[A-Za-z0-9-]{0,62}[A-Za-z0-9])?(?:\.[A-Za-z0-9](?:[A-Za-z0-9-]{0,62}[A-Za-z0-9])?)+$/;
 const clean = (v, max) => (typeof v === 'string' ? v.replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g, '').trim().slice(0, max) : '');

@@ -1,7 +1,7 @@
 // POST /api/deposit (user) { familyId, amountCents, date? } — practice deposit, split + pay due + targets.
-import { route, readBody, requireConfigured, requireCents, resolveDate } from './_lib/http.js';
-import { requireUser, requireMember } from './_lib/supabase.js';
-import { runDay } from './_lib/run-day.js';
+import { route, readBody, requireConfigured, requireCents, resolveDate } from '../_lib/http.js';
+import { requireUser, requireMember } from '../_lib/supabase.js';
+import { runDay } from '../_lib/run-day.js';
 
 export default route(['POST'], async (req) => {
   requireConfigured(['supabase']);

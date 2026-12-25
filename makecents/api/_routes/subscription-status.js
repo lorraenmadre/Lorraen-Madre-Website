@@ -2,9 +2,9 @@
 // Refreshes the family's membership status from Stripe (test mode) and stores it.
 // Returns { plan, subscriptionStatus } (subscriptionStatus: null | 'active' | 'past_due' | 'canceled').
 // A family with no subscription answers from the database without calling Stripe.
-import { route, requireConfigured, getQuery, HttpError } from './_lib/http.js';
-import { requireUser, requireMember, dbError } from './_lib/supabase.js';
-import { getStripe, mapSubscriptionStatus } from './_lib/stripe.js';
+import { route, requireConfigured, getQuery, HttpError } from '../_lib/http.js';
+import { requireUser, requireMember, dbError } from '../_lib/supabase.js';
+import { getStripe, mapSubscriptionStatus } from '../_lib/stripe.js';
 
 export default route(['GET'], async (req) => {
   requireConfigured(['supabase']);

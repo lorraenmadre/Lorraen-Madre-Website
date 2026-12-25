@@ -1,7 +1,7 @@
 // GET /api/targets?date=YYYY-MM-DD (bot token) — today's per-House targets for trading bots (data only).
-import { route, requireConfigured, getQuery, resolveDate } from './_lib/http.js';
-import { requireBot } from './_lib/bot.js';
-import { dbError } from './_lib/supabase.js';
+import { route, requireConfigured, getQuery, resolveDate } from '../_lib/http.js';
+import { requireBot } from '../_lib/bot.js';
+import { dbError } from '../_lib/supabase.js';
 
 export default route(['GET'], async (req) => {
   requireConfigured(['supabase']);
