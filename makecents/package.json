@@ -1,0 +1,19 @@
+{
+  "name": "makecents",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "makeCENTS Phase 1: static site plus Vercel serverless API (practice money only).",
+  "scripts": {
+    "gen:schema": "node api/_lib/gen-schema-sql.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.121.0",
+    "pg": "^8.23.1",
+    "plaid": "^53.0.0",
+    "stripe": "^23.4.0"
+  }
+}

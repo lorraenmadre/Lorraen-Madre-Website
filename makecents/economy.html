@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>My Home Economy · makeCENTS</title>
+<meta name="description" content="Your family's private Home Economy: 12 Houses, their bills, and one daily deposit that pays them all.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#04060c">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23d2ab3a' d='M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.9 5.9 21.4l1.4-6.8L2.2 9.9l6.9-.8z'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Belleza&family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap">
+<style>
+:root{
+  --bg:#04060c; --pane:rgba(12,17,32,.72); --pane-2:rgba(22,30,54,.8);
+  --g:#5af78e; --ink:#f4f6fb; --g2:#dfe5f0; --g3:#9aa6bf; --red:#e0574c;
+  --line:rgba(150,180,255,.16); --goldline:rgba(210,171,58,.45); --gold:#d2ab3a; --gold-ink:#2a2008;
+  --sans:'Geist',system-ui,sans-serif; --mono:'Geist Mono',ui-monospace,monospace; --brand:'Belleza',serif;
+}
+*{box-sizing:border-box}
+html,body{background:var(--bg);margin:0}
+body{color:var(--g2);font-family:var(--sans);font-size:15px;line-height:1.5;min-height:100vh;
+  background:radial-gradient(90% 60% at 80% 0%,rgba(42,86,166,.25),transparent 60%),radial-gradient(70% 50% at 0% 100%,rgba(210,171,58,.12),transparent 60%),var(--bg)}
+a{color:var(--gold)}
+h1,h2,h3{color:var(--ink);margin:0;font-weight:600;letter-spacing:-.015em}
+h2{font-size:1.05rem}
+.wrap{max-width:1120px;margin:0 auto;padding:16px}
+header.top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 0 18px;flex-wrap:wrap}
+.wm{font-family:var(--brand);letter-spacing:.24em;color:var(--ink);text-decoration:none;font-size:1.05rem}
+.wm b{color:var(--gold);font-weight:400}
+.mono,.lbl,.meta,label,.num{font-family:var(--mono)}
+.lbl{font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;color:var(--g3)}
+.meta{font-size:.74rem;color:var(--g3)}
+.num{color:var(--ink)}
+.pane{border:1px solid var(--goldline);background:var(--pane);border-radius:12px;padding:16px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);min-width:0}
+.grid2{display:grid;grid-template-columns:1.2fr 1fr;gap:14px}
+@media(max-width:860px){.grid2{grid-template-columns:1fr}}
+.stack{display:grid;gap:14px}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.btn{font-family:var(--sans);font-weight:700;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;border-radius:999px;padding:.6rem 1.1rem;border:1px solid var(--goldline);background:transparent;color:var(--ink);cursor:pointer}
+.btn:hover{border-color:var(--gold)}
+.btn.gold{background:var(--gold);color:var(--gold-ink);border-color:var(--gold)}
+.btn.small{padding:.35rem .75rem;font-size:.64rem}
+.btn:disabled{opacity:.5;cursor:default}
+input,select,textarea{font:inherit;color:var(--ink);background:rgba(4,8,18,.8);border:1px solid var(--line);border-radius:8px;padding:.55rem .7rem;min-width:0}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--gold);outline-offset:1px}
+label{display:grid;gap:4px;font-size:.7rem;color:var(--g3);letter-spacing:.06em}
+.msg{font-family:var(--mono);font-size:.78rem;color:var(--g3);min-height:1.2em}
+.msg.err{color:var(--red)} .msg.ok{color:var(--g)}
+.badge{font-family:var(--mono);font-size:.64rem;letter-spacing:.12em;text-transform:uppercase;border:1px solid var(--goldline);border-radius:999px;padding:2px 9px;color:var(--gold)}
+.badge.practice{color:var(--g3);border-color:var(--line)}
+.big{font-family:var(--mono);font-size:2rem;line-height:1.05;color:var(--ink)}
+.houses{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+@media(max-width:860px){.houses{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.house{border:1px solid var(--line);border-radius:10px;background:rgba(4,8,18,.55);padding:10px 12px;text-align:left;color:inherit;cursor:pointer;display:grid;gap:3px;font:inherit}
+.house:hover{border-color:var(--gold);background:var(--pane-2)}
+.house.bull{grid-column:1/-1;border-color:var(--gold);box-shadow:0 0 30px -14px rgba(210,171,58,.6)}
+.house .t{color:var(--ink);font-weight:600;font-size:.92rem}
+.house .e{font-family:var(--mono);color:var(--ink);font-size:1.15rem}
+.gap{color:var(--red)} .ok{color:var(--g)}
+table{width:100%;border-collapse:collapse;font-size:.84rem}
+th{text-align:left;font-family:var(--mono);font-weight:500;font-size:.64rem;letter-spacing:.12em;text-transform:uppercase;color:var(--g3);padding:6px 8px 6px 0;border-bottom:1px solid var(--line)}
+td{padding:6px 8px 6px 0;border-bottom:1px solid rgba(150,180,255,.06);vertical-align:top}
+td.n{font-family:var(--mono);color:var(--ink);text-align:right} th.n{text-align:right}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}
+.tabs button{font-family:var(--mono);font-size:.74rem;letter-spacing:.1em;text-transform:uppercase;border:1px solid var(--line);background:none;color:var(--g3);border-radius:999px;padding:.35rem .8rem;cursor:pointer}
+.tabs button[aria-selected=true]{border-color:var(--gold);color:var(--gold)}
+.chat{display:grid;gap:8px;max-height:320px;overflow:auto;padding:4px 2px}
+.bubble{border-radius:10px;padding:8px 11px;max-width:85%;white-space:pre-wrap}
+.bubble.u{justify-self:end;background:rgba(210,171,58,.14);border:1px solid var(--goldline)}
+.bubble.a{justify-self:start;background:rgba(4,8,18,.7);border:1px solid var(--line)}
+dialog{border:1px solid var(--gold);background:#070b16;color:var(--g2);border-radius:14px;padding:18px;width:min(640px,94vw)}
+dialog::backdrop{background:rgba(0,0,0,.65)}
+.auth{max-width:420px;margin:8vh auto 0}
+.hide{display:none!important}
+code,pre{font-family:var(--mono);font-size:.76rem}
+pre{background:rgba(4,8,18,.8);border:1px solid var(--line);border-radius:8px;padding:10px;overflow:auto;white-space:pre-wrap;word-break:break-all}
+.note{font-size:.8rem;color:var(--g3);border-left:2px solid var(--goldline);padding-left:10px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="wm" href="/">make<b>CENTS</b></a>
+    <div class="row">
+      <span id="planBadge" class="badge hide"></span>
+      <span id="who" class="meta"></span>
+      <button id="signOut" class="btn small hide" type="button">Sign out</button>
+    </div>
+  </header>
+
+  <!-- Loading -->
+  <section id="vLoading" class="pane auth"><p class="meta">Opening your Home Economy…</p></section>
+
+  <!-- Setup pending (keys not in Vercel yet) -->
+  <section id="vSetup" class="pane auth hide">
+    <h1 style="font-size:1.3rem">Your Home Economy is almost ready</h1>
+    <p>Sign-in opens as soon as the family database is connected. Until then, the practice board on the home page still works in your browser.</p>
+    <p class="meta" id="setupMissing"></p>
+    <a class="btn" href="/">Back to the practice board</a>
+  </section>
+
+  <!-- Sign in -->
+  <section id="vAuth" class="pane auth hide">
+    <h1 style="font-size:1.3rem">Sign in to your Home Economy</h1>
+    <p class="meta" style="margin-top:4px">Each family's Houses, bills and deposits are private to that family.</p>
+    <form id="authForm" class="stack" style="margin-top:14px">
+      <label>Email<input id="authEmail" type="email" autocomplete="email" required></label>
+      <label>Password<input id="authPass" type="password" autocomplete="current-password" minlength="8"></label>
+      <div class="row">
+        <button class="btn gold" type="submit" data-mode="in">Sign in</button>
+        <button class="btn" type="button" id="btnSignUp">Create account</button>
+        <button class="btn" type="button" id="btnMagic">Email me a link</button>
+      </div>
+      <p id="authMsg" class="msg" role="status"></p>
+    </form>
+  </section>
+
+  <!-- Name the family -->
+  <section id="vFamily" class="pane auth hide">
+    <h1 style="font-size:1.3rem">Name your Home Economy</h1>
+    <p class="meta">This creates your private Home Economy with the 12 Houses and Bull 13.</p>
+    <form id="familyForm" class="stack" style="margin-top:14px">
+      <label>Family name<input id="familyName" required maxlength="80" placeholder="The Madre House"></label>
+      <button class="btn gold" type="submit">Create my Home Economy</button>
+      <p id="familyMsg" class="msg" role="status"></p>
+    </form>
+  </section>
+
+  <!-- App -->
+  <main id="vApp" class="stack hide">
+    <div class="row" style="justify-content:space-between">
+      <div>
+        <p class="lbl" id="todayLbl"></p>
+        <h1 id="famName" style="font-size:1.6rem"></h1>
+      </div>
+      <div class="row">
+        <a class="btn" href="/cycle">Money cycle</a>
+        <button id="btnBuy" class="btn gold hide" type="button">Start my Home Economy</button>
+      </div>
+    </div>
+    <p id="appMsg" class="msg" role="status"></p>
+
+    <div class="grid2">
+      <!-- Daily deposit -->
+      <section class="pane stack" aria-labelledby="hDeposit">
+        <div class="row" style="justify-content:space-between">
+          <h2 id="hDeposit">Today's deposit</h2><span class="badge practice">Practice money</span>
+        </div>
+        <div class="row" style="align-items:flex-end;gap:18px">
+          <div><p class="lbl">Needed today</p><p class="big" id="needToday">$0</p></div>
+          <div><p class="lbl">Monthly bills</p><p class="big" id="monthTotal" style="font-size:1.4rem">$0</p></div>
+        </div>
+        <p class="meta">"Needed today" is what keeps every bill on track to be fully funded by its due date.</p>
+        <form id="depForm" class="row" style="align-items:flex-end">
+          <label>Deposit amount ($)<input id="depAmt" type="number" min="0.01" step="0.01" inputmode="decimal" required style="width:150px"></label>
+          <button class="btn gold" type="submit">Deposit and split</button>
+          <button class="btn" type="button" id="btnRunDay" title="Pay anything due today without a new deposit">Pay what's due</button>
+        </form>
+        <form id="autoForm" class="row" style="align-items:flex-end">
+          <label>Daily amount ($)<input id="dailyAmt" type="number" min="0" step="0.01" inputmode="decimal" style="width:150px"></label>
+          <label style="display:flex;align-items:center;gap:6px;font-size:.78rem"><input id="autoOn" type="checkbox"> Deposit this every morning</label>
+          <button class="btn small" type="submit">Save</button>
+        </form>
+        <div id="splitOut"></div>
+      </section>
+
+      <!-- Kings -->
+      <section class="pane stack" aria-labelledby="hKings">
+        <div class="row" style="justify-content:space-between">
+          <h2 id="hKings">Talk to the Three Kings</h2>
+          <div class="tabs" role="tablist">
+            <button role="tab" aria-selected="true" data-king="cash">Cash</button>
+            <button role="tab" aria-selected="false" data-king="credit">Credit</button>
+            <button role="tab" aria-selected="false" data-king="crypto">Crypto</button>
+          </div>
+        </div>
+        <div id="chat" class="chat" aria-live="polite"></div>
+        <form id="chatForm" class="row">
+          <input id="chatIn" placeholder="Ask the Cash King about your Houses…" style="flex:1" maxlength="2000">
+          <button class="btn" type="submit">Ask</button>
+        </form>
+        <p id="chatMsg" class="msg"></p>
+      </section>
+    </div>
+
+    <!-- Houses -->
+    <section class="pane stack" aria-labelledby="hHouses">
+      <div class="row" style="justify-content:space-between">
+        <h2 id="hHouses">Your 12 Houses and Bull 13</h2>
+        <span class="meta">Tap a House to add its bills</span>
+      </div>
+      <div id="houses" class="houses"></div>
+    </section>
+
+    <div class="grid2">
+      <!-- Bot targets -->
+      <section class="pane stack" aria-labelledby="hBots">
+        <h2 id="hBots">Daily targets for your trading bots</h2>
+        <p class="meta">Each House's target is its share of today's bills. Your bots report what they made, and the gap shows the same day. No trades are placed here.</p>
+        <div id="targets"></div>
+        <div class="row"><button id="btnBotKey" class="btn small" type="button">Create bot key</button></div>
+        <div id="botKeyOut"></div>
+      </section>
+
+      <!-- Linked accounts + activity -->
+      <section class="pane stack" aria-labelledby="hLinked">
+        <div class="row" style="justify-content:space-between">
+          <h2 id="hLinked">Linked accounts</h2><span class="badge practice">Test mode</span>
+        </div>
+        <p class="meta">Read-only balances through Plaid. Nothing can move money from here.</p>
+        <div class="row"><button id="btnPlaid" class="btn small" type="button">Link an account</button><button id="btnBal" class="btn small" type="button">Refresh balances</button></div>
+        <div id="balances"></div>
+        <h2 style="margin-top:8px">Recent activity</h2>
+        <div id="activity"></div>
+      </section>
+    </div>
+  </main>
+</div>
+
+<dialog id="houseDlg" aria-labelledby="dlgTitle">
+  <div class="row" style="justify-content:space-between"><h2 id="dlgTitle"></h2><button class="btn small" type="button" id="dlgClose">Close</button></div>
+  <p class="meta" id="dlgPurpose"></p>
+  <div id="dlgBills" style="margin:10px 0"></div>
+  <form id="billForm" class="stack">
+    <input type="hidden" id="billId">
+    <div class="row">
+      <label style="flex:2">Bill name<input id="billName" required maxlength="80" placeholder="Rent"></label>
+      <label style="flex:1">Amount ($)<input id="billAmt" type="number" min="0.01" step="0.01" required inputmode="decimal"></label>
+    </div>
+    <div class="row">
+      <label>How often<select id="billFreq"><option value="monthly">Monthly</option><option value="weekly">Weekly</option><option value="biweekly">Every 2 weeks</option><option value="yearly">Yearly</option><option value="once">One time</option></select></label>
+      <label>Next due<input id="billDue" type="date" required></label>
+      <label style="flex:1">Paid with<input id="billPays" maxlength="80" placeholder="Business rewards card"></label>
+    </div>
+    <label style="display:flex;align-items:center;gap:6px;font-size:.78rem"><input id="billAuto" type="checkbox"> On autopay</label>
+    <div class="row"><button class="btn gold" type="submit" id="billSave">Add bill</button><button class="btn hide" type="button" id="billCancel">Cancel edit</button></div>
+    <p id="billMsg" class="msg" role="status"></p>
+  </form>
+</dialog>
+
+<script type="module" src="/app/economy.js"></script>
+</body>
+</html>

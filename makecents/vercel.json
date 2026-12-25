@@ -1,4 +1,10 @@
 {
   "cleanUrls": true,
-  "headers": [{"source": "/media/(.*)", "headers": [{"key": "Cache-Control", "value": "public, max-age=604800"}]}]
+  "headers": [{"source": "/media/(.*)", "headers": [{"key": "Cache-Control", "value": "public, max-age=604800"}]}],
+  "functions": {
+    "api/**/*.js": { "maxDuration": 30 }
+  },
+  "crons": [
+    { "path": "/api/cron-daily", "schedule": "0 11 * * *" }
+  ]
 }
