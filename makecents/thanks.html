@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Thank you · makeCENTS</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23d2ab3a' d='M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.9 5.9 21.4l1.4-6.8L2.2 9.9l6.9-.8z'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Belleza&family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap">
+<style>
+:root{--bg:#04060c;--pane:rgba(12,17,32,.66);--g:#5af78e;--ink:#f4f6fb;--g2:#dfe5f0;--g3:#9aa6bf;--line:rgba(150,180,255,.16);--goldline:rgba(210,171,58,.45);--gold:#d2ab3a;--red:#c4382e;--burn:#ff7b6e;--sans:"Geist",-apple-system,"Segoe UI",sans-serif;--mono:"Geist Mono",ui-monospace,Menlo,Consolas,monospace;--brand:"Belleza","Optima","Gill Sans",sans-serif;color-scheme:dark}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{background:var(--bg);margin:0}
+body{color:var(--g2);font-family:var(--sans);font-size:15px;line-height:1.55;padding:0 16px 48px;background:radial-gradient(1200px 600px at 20% -10%,rgba(42,86,166,.35),transparent 60%),var(--bg);min-height:100vh}
+.top{max-width:760px;margin:0 auto;padding:18px 0;display:flex;justify-content:space-between;align-items:center}
+.wm{font-family:var(--brand);letter-spacing:.24em;color:var(--ink);text-decoration:none;font-size:1.1rem}
+main{max-width:760px;margin:0 auto;display:grid;gap:18px}
+.card{border:1px solid var(--goldline);background:var(--pane);border-radius:14px;padding:22px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+h1,h2{color:var(--ink);font-weight:600;margin:0;letter-spacing:-.015em}
+h1{font-size:clamp(1.8rem,5vw,2.6rem);line-height:1.1}
+h2{font-size:1.1rem;color:var(--g)}
+.lbl{font-family:var(--mono);color:var(--g3);font-size:.7rem;text-transform:uppercase;letter-spacing:.14em}
+ol{margin:10px 0 0;padding-left:1.2em;display:grid;gap:6px}
+form{display:grid;gap:12px;margin-top:12px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+label{display:grid;gap:4px;font-family:var(--mono);font-size:.72rem;color:var(--g3);text-transform:uppercase;letter-spacing:.1em}
+input,textarea,select{font:inherit;font-family:var(--sans);text-transform:none;letter-spacing:0;color:var(--ink);background:rgba(4,6,12,.6);border:1px solid var(--line);border-radius:8px;padding:.6rem .7rem;width:100%}
+textarea{min-height:90px;resize:vertical}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+button{border:0;border-radius:999px;padding:.7rem 1.3rem;font-weight:700;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:#fff;background:var(--red);cursor:pointer;justify-self:start}
+button:disabled{opacity:.5;cursor:wait}
+.msg{min-height:1.3em;font-size:.9rem}
+.msg.ok{color:var(--g)} .msg.err{color:var(--burn)}
+.fine{color:var(--g3);font-size:.78rem}
+a{color:var(--gold)}
+</style>
+</head>
+<body>
+<header class="top"><a class="wm" href="/">makeCENTS</a><span class="lbl">Founding order</span></header>
+<main>
+  <section class="card">
+    <span class="lbl">Thank you</span>
+    <h1>Your $22 Home Economy order is in.</h1>
+    <p>Stripe is emailing your receipt now. Fill in the short form below so I can start building your family's Home Economy.</p>
+    <ol>
+      <li>Send the setup form on this page.</li>
+      <li>I read it and email you to start your build.</li>
+      <li>Your Home Economy is set up with your 12 Houses, your bills and the three Kings.</li>
+    </ol>
+  </section>
+
+  <section class="card" id="setup">
+    <h2>Set up your Home Economy</h2>
+    <form id="f" novalidate>
+      <div class="two">
+        <label>Your name<input name="name" required maxlength="120" autocomplete="name"></label>
+        <label>Email<input name="email" type="email" required maxlength="160" autocomplete="email"></label>
+      </div>
+      <div class="two">
+        <label>Phone (optional)<input name="phone" type="tel" maxlength="40" autocomplete="tel"></label>
+        <label>Household size<select name="household_size"><option value="">Choose</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7+</option></select></label>
+      </div>
+      <label>Name your Home Economy<input name="home_economy_name" maxlength="120" placeholder="The Rivera House"></label>
+      <label>The first thing you want your money to handle<textarea name="first_wish" maxlength="1000" placeholder="Rent and the light bill paid on time every month"></textarea></label>
+      <label class="hp" aria-hidden="true">Leave empty<input name="website" tabindex="-1" autocomplete="off"></label>
+      <button type="submit" id="send">Send my setup</button>
+      <p class="msg" id="msg" role="status"></p>
+    </form>
+  </section>
+
+  <section class="card">
+    <h2>Help and refunds</h2>
+    <p>Use the contact details on the receipt Stripe emails you, and your message comes to me.</p>
+    <p class="fine">makeCENTS is not a bank. The $22 is a one-time order for your own set-up Home Economy; it is not a deposit, holds no money for you and earns nothing. King answers and lessons are education, not financial or investment advice.</p>
+  </section>
+</main>
+<script>
+(function(){
+  var HOOK='https://lorraenmadre.app.n8n.cloud/webhook/makecents-order';
+  var sid=(new URLSearchParams(location.search).get('session_id')||'').slice(0,200);
+  var f=document.getElementById('f'), msg=document.getElementById('msg'), btn=document.getElementById('send');
+  function say(t,c){msg.textContent=t;msg.className='msg'+(c?' '+c:'');}
+  f.addEventListener('submit',function(e){
+    e.preventDefault();
+    if(f.website.value){return;}
+    var name=f.name.value.trim(), email=f.email.value.trim();
+    if(!name){say('Please add your name.','err');f.name.focus();return;}
+    if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){say('Please add a valid email.','err');f.email.focus();return;}
+    var body=new URLSearchParams();
+    body.set('session_id',sid);
+    ['name','email','phone','household_size','home_economy_name','first_wish'].forEach(function(k){body.set(k,(f[k].value||'').trim());});
+    btn.disabled=true; say('Sending…');
+    fetch(HOOK,{method:'POST',body:body}).then(function(r){
+      if(!r.ok) throw new Error('status '+r.status);
+      f.querySelectorAll('input,select,textarea,button').forEach(function(el){el.disabled=true;});
+      say('Got it. I will email you at '+email+' to start your build.','ok');
+    }).catch(function(){
+      btn.disabled=false;
+      say('That did not send. Please try again, or use the contact details on your Stripe receipt.','err');
+    });
+  });
+})();
+</script>
+</body>
+</html>
