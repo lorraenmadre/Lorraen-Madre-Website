@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex">
-<title>Thank you · makeCENTS</title>
+<title>Your work order · makeCENTS</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23d2ab3a' d='M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.9 5.9 21.4l1.4-6.8L2.2 9.9l6.9-.8z'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -36,67 +36,155 @@ button:disabled{opacity:.5;cursor:wait}
 .msg.ok{color:var(--g)} .msg.err{color:var(--burn)}
 .fine{color:var(--g3);font-size:.78rem}
 a{color:var(--gold)}
+fieldset{border:1px solid var(--line);border-radius:12px;padding:16px;margin:0;display:grid;gap:12px}
+legend{padding:0 6px;color:var(--gold);font-family:var(--mono);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase}
+.hint{color:var(--g3);font-size:.84rem;margin:0}
+.checks{display:flex;flex-wrap:wrap;gap:8px}
+.checks label{flex-direction:row;display:flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:999px;padding:.35rem .7rem;text-transform:none;letter-spacing:0;font-family:var(--sans);font-size:.86rem;color:var(--g2)}
+.checks input{width:auto}
+.status{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;font-family:var(--mono);font-size:.86rem}
+.stage{color:var(--g)}
+.steps{display:grid;gap:8px;margin:10px 0 0;padding:0;list-style:none}
+.steps li{display:flex;gap:10px;align-items:baseline}
+.steps b{font-family:var(--mono);color:var(--gold);font-weight:500;min-width:1.6em}
+.safe{border-left:3px solid var(--gold);padding:6px 12px;color:var(--g2);font-size:.88rem;margin:0}
+.play{display:flex;flex-wrap:wrap;gap:10px}
+.play a{border:1px solid var(--goldline);border-radius:999px;padding:.5rem 1rem;text-decoration:none;font-size:.82rem}
 </style>
 </head>
 <body>
-<header class="top"><a class="wm" href="/">makeCENTS</a><span class="lbl">Founding order</span></header>
+<header class="top"><a class="wm" href="/">makeCENTS</a><span class="lbl" id="woTag">Work order</span></header>
 <main>
   <section class="card">
     <span class="lbl">Thank you</span>
-    <h1>Your $22 Home Economy order is in.</h1>
-    <p>Stripe is emailing your receipt now. Fill in the short form below so I can start building your family's Home Economy.</p>
-    <ol>
-      <li>Send the setup form on this page.</li>
-      <li>I read it and email you to start your build.</li>
-      <li>Your Home Economy is set up with your 12 Houses, your bills and the three Kings.</li>
+    <h1>Your Home Economy work order is open.</h1>
+    <p>makeCENTS builds a Home Economy around your family's real bills, goals and Houses, so it takes a little time. It starts with the Q&amp;A below. I read your answers, email you with any questions, and then build.</p>
+    <div class="status" id="status" hidden><span>Work order <b id="woNum"></b></span><span>Stage: <span class="stage" id="woStage"></span></span></div>
+    <ol class="steps">
+      <li><b>1</b><span>Paid. Your work order is open.</span></li>
+      <li><b>2</b><span>Home Economy Q&amp;A. You tell me where you are and where you're going.</span></li>
+      <li><b>3</b><span>Review. I read your answers and email you with any questions.</span></li>
+      <li><b>4</b><span>Build. I set up your 12 Houses, your bills and your three Kings.</span></li>
+      <li><b>5</b><span>Ready. You get your Home Economy and how to use it.</span></li>
     </ol>
   </section>
 
-  <section class="card" id="setup">
-    <h2>Set up your Home Economy</h2>
+  <section class="card" id="qa">
+    <h2>Your Home Economy Q&amp;A</h2>
+    <p class="hint">About 10 minutes. Skip anything you'd rather talk through. Ranges and round numbers are fine.</p>
+    <p class="safe">Please don't type passwords, account or card numbers, or Social Security numbers here. I will never ask for them.</p>
     <form id="f" novalidate>
-      <div class="two">
-        <label>Your name<input name="name" required maxlength="120" autocomplete="name"></label>
-        <label>Email<input name="email" type="email" required maxlength="160" autocomplete="email"></label>
-      </div>
-      <div class="two">
-        <label>Phone (optional)<input name="phone" type="tel" maxlength="40" autocomplete="tel"></label>
-        <label>Household size<select name="household_size"><option value="">Choose</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7+</option></select></label>
-      </div>
-      <label>Name your Home Economy<input name="home_economy_name" maxlength="120" placeholder="The Rivera House"></label>
-      <label>The first thing you want your money to handle<textarea name="first_wish" maxlength="1000" placeholder="Rent and the light bill paid on time every month"></textarea></label>
+      <fieldset><legend>You and your household</legend>
+        <div class="two">
+          <label>Your name<input name="name" required maxlength="120" autocomplete="name"></label>
+          <label>Email<input name="email" type="email" required maxlength="160" autocomplete="email"></label>
+        </div>
+        <div class="two">
+          <label>Phone (optional)<input name="phone" type="tel" maxlength="40" autocomplete="tel"></label>
+          <label>Best way to reach you<select name="Best way to reach you"><option value="">Choose</option><option>Email</option><option>Text</option><option>Call</option></select></label>
+        </div>
+        <label>Name your Home Economy<input name="home_economy_name" maxlength="120" placeholder="The Rivera House"></label>
+        <div class="two">
+          <label>People in your household<select name="household_size"><option value="">Choose</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7+</option></select></label>
+          <label>Kids at home<select name="Kids at home"><option value="">Choose</option><option>None</option><option>1</option><option>2</option><option>3</option><option>4+</option></select></label>
+        </div>
+        <label>Who will run the Home Economy with you?<select name="Who runs it"><option value="">Choose</option><option>Just me</option><option>Me and a partner</option><option>The whole family</option></select></label>
+      </fieldset>
+
+      <fieldset><legend>Where you are</legend>
+        <div class="checks" aria-label="Where your money comes from">
+          <label><input type="checkbox" name="Income comes from" value="Job"> Job</label>
+          <label><input type="checkbox" name="Income comes from" value="Business"> Business</label>
+          <label><input type="checkbox" name="Income comes from" value="Side income"> Side income</label>
+          <label><input type="checkbox" name="Income comes from" value="Benefits"> Benefits</label>
+          <label><input type="checkbox" name="Income comes from" value="Other"> Other</label>
+        </div>
+        <label>About how much comes in each month, after taxes? (optional)<select name="Monthly take-home"><option value="">Choose</option><option>Under $2,000</option><option>$2,000 to $4,000</option><option>$4,000 to $7,000</option><option>$7,000 to $12,000</option><option>Over $12,000</option></select></label>
+        <label>Your main bills and about what each costs a month<textarea name="Main bills each month" maxlength="1500" placeholder="Rent $1,800, lights $220, phones $160, car $450, groceries $900"></textarea></label>
+        <label>Debts you're paying down (types and rough balances, no account numbers)<textarea name="Debts" maxlength="1000" placeholder="Two credit cards about $6,000 total, car loan $14,000"></textarea></label>
+        <div class="two">
+          <label>Savings set aside<select name="Savings set aside"><option value="">Choose</option><option>None yet</option><option>Less than 1 month of bills</option><option>1 to 3 months</option><option>More than 3 months</option></select></label>
+          <label>Credit cards you use<select name="Credit cards in use"><option value="">Choose</option><option>None</option><option>1</option><option>2 to 3</option><option>4+</option></select></label>
+        </div>
+        <label>Crypto<select name="Crypto"><option value="">Choose</option><option>None, not interested</option><option>None, but curious</option><option>I have some</option></select></label>
+        <label>Money apps you use now (names only)<input name="Money apps used now" maxlength="300" placeholder="Bank app, Cash App, QuickBooks"></label>
+      </fieldset>
+
+      <fieldset><legend>Where you're going</legend>
+        <label>The first thing you want your money to handle<textarea name="first_wish" maxlength="1000" placeholder="Rent and the light bill paid on time every month"></textarea></label>
+        <label>Your top goals for the next 12 months<textarea name="Top goals next 12 months" maxlength="1000" placeholder="Emergency fund, pay off one card, family trip"></textarea></label>
+        <label>A bigger dream for your family<textarea name="Bigger dream" maxlength="1000"></textarea></label>
+      </fieldset>
+
+      <fieldset><legend>The gap</legend>
+        <label>What gets in the way most right now?<textarea name="What gets in the way" maxlength="1000"></textarea></label>
+        <label>Which bill or day of the month stresses you most?<input name="Most stressful bill or day" maxlength="300"></label>
+      </fieldset>
+
+      <fieldset><legend>Your Houses</legend>
+        <p class="hint">Your Home Economy runs on 12 Houses. Pick the ones that matter most to your family right now.</p>
+        <div class="checks"><label><input type="checkbox" name="Houses that matter most now" value="1 Family Business"> 1 · Family Business</label><label><input type="checkbox" name="Houses that matter most now" value="2 Treasury"> 2 · Treasury</label><label><input type="checkbox" name="Houses that matter most now" value="3 Telecom"> 3 · Telecom</label><label><input type="checkbox" name="Houses that matter most now" value="4 Real Estate"> 4 · Real Estate</label><label><input type="checkbox" name="Houses that matter most now" value="5 Operations"> 5 · Operations</label><label><input type="checkbox" name="Houses that matter most now" value="6 Health Department"> 6 · Health Department</label><label><input type="checkbox" name="Houses that matter most now" value="7 Partnerships"> 7 · Partnerships</label><label><input type="checkbox" name="Houses that matter most now" value="8 Insurance"> 8 · Insurance</label><label><input type="checkbox" name="Houses that matter most now" value="9 Education & Travel"> 9 · Education &amp; Travel</label><label><input type="checkbox" name="Houses that matter most now" value="10 Media & Reputation"> 10 · Media &amp; Reputation</label><label><input type="checkbox" name="Houses that matter most now" value="11 Foundation"> 11 · Foundation</label><label><input type="checkbox" name="Houses that matter most now" value="12 Dreams & Products"> 12 · Dreams &amp; Products</label></div>
+        <label>Want Capital Points for the kids?<select name="Capital Points for kids"><option value="">Choose</option><option>Yes</option><option>Maybe later</option><option>No</option></select></label>
+        <label>Anything else I should know?<textarea name="Anything else" maxlength="1500"></textarea></label>
+      </fieldset>
+
       <label class="hp" aria-hidden="true">Leave empty<input name="website" tabindex="-1" autocomplete="off"></label>
-      <button type="submit" id="send">Send my setup</button>
+      <button type="submit" id="send">Send my Q&amp;A</button>
       <p class="msg" id="msg" role="status"></p>
     </form>
   </section>
 
   <section class="card">
+    <h2>Play while I build</h2>
+    <p>Try the money cycle with your own numbers, or play the demo board with pretend money. Neither one touches real money.</p>
+    <div class="play"><a href="/cycle">Money cycle</a><a href="/#matrix">Demo board</a></div>
+  </section>
+
+  <section class="card">
     <h2>Help and refunds</h2>
     <p>Use the contact details on the receipt Stripe emails you, and your message comes to me.</p>
-    <p class="fine">makeCENTS is not a bank. The $22 is a one-time order for your own set-up Home Economy; it is not a deposit, holds no money for you and earns nothing. King answers and lessons are education, not financial or investment advice.</p>
+    <p class="fine">makeCENTS is not a bank and does not hold, move or invest your money. The $22 opens a work order to build your own Home Economy; it is not a deposit and earns nothing. King answers and lessons are education, not financial or investment advice.</p>
   </section>
 </main>
 <script>
 (function(){
-  var HOOK='https://lorraenmadre.app.n8n.cloud/webhook/makecents-order';
-  var sid=(new URLSearchParams(location.search).get('session_id')||'').slice(0,200);
+  var N8N='https://lorraenmadre.app.n8n.cloud/webhook/';
+  var sid=(new URLSearchParams(location.search).get('session_id')||'');
+  if(!/^cs_[A-Za-z0-9_]{8,200}$/.test(sid)) sid='';
   var f=document.getElementById('f'), msg=document.getElementById('msg'), btn=document.getElementById('send');
   function say(t,c){msg.textContent=t;msg.className='msg'+(c?' '+c:'');}
+  function showStatus(){
+    if(!sid) return;
+    fetch(N8N+'makecents-status?session_id='+encodeURIComponent(sid)).then(function(r){return r.json();}).then(function(d){
+      if(!d||!d.found) return;
+      document.getElementById('woNum').textContent=d.work_order||'';
+      document.getElementById('woStage').textContent=d.stage||'';
+      document.getElementById('woTag').textContent='Work order '+(d.work_order||'');
+      document.getElementById('status').hidden=false;
+      if(/Q&A in|Review|Build|Ready/.test(d.stage||'')){document.getElementById('qa').querySelector('h2').textContent='Your Q&A is in. Thank you.';f.hidden=true;}
+    }).catch(function(){});
+  }
+  if(sid){
+    var key='mc-landed-'+sid;
+    var done=false; try{done=localStorage.getItem(key)==='1';}catch(e){}
+    var p=done?Promise.resolve():fetch(N8N+'makecents-landed',{method:'POST',body:new URLSearchParams({session_id:sid})}).then(function(){try{localStorage.setItem(key,'1');}catch(e){}});
+    p.catch(function(){}).then(function(){setTimeout(showStatus,1200);});
+  }
   f.addEventListener('submit',function(e){
     e.preventDefault();
-    if(f.website.value){return;}
+    if(f.website.value) return;
     var name=f.name.value.trim(), email=f.email.value.trim();
     if(!name){say('Please add your name.','err');f.name.focus();return;}
     if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)){say('Please add a valid email.','err');f.email.focus();return;}
-    var body=new URLSearchParams();
+    var fd=new FormData(f), body=new URLSearchParams(), seen={};
     body.set('session_id',sid);
-    ['name','email','phone','household_size','home_economy_name','first_wish'].forEach(function(k){body.set(k,(f[k].value||'').trim());});
+    fd.forEach(function(v,k){ v=String(v).trim(); if(!v) return; if(seen[k]!==undefined){ body.set(k, body.get(k)+', '+v); } else { seen[k]=1; body.set(k,v); } });
     btn.disabled=true; say('Sending…');
-    fetch(HOOK,{method:'POST',body:body}).then(function(r){
+    fetch(N8N+'makecents-order',{method:'POST',body:body}).then(function(r){
       if(!r.ok) throw new Error('status '+r.status);
       f.querySelectorAll('input,select,textarea,button').forEach(function(el){el.disabled=true;});
-      say('Got it. I will email you at '+email+' to start your build.','ok');
+      say('Got it. I will read your answers and email you at '+email+' before I start your build.','ok');
+      setTimeout(showStatus,2500);
     }).catch(function(){
       btn.disabled=false;
       say('That did not send. Please try again, or use the contact details on your Stripe receipt.','err');
