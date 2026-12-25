@@ -328,6 +328,20 @@ input,select{border:0;background:rgba(255,255,255,.07)}
 @media (max-width:520px){.kswitch{flex-wrap:nowrap}.kswitch button{padding:7px 10px;font-size:.74rem;gap:5px;white-space:nowrap}}
 .house,.core{border-color:var(--gold)}
 </style>
+<style id="lm-brand-buttons">
+/* LM brand buttons v1 (Dec 25, 2026): black or white with the rainbow outline and soft glow.
+   Gold is only for the Wishing Reel. Red is only for the red pill (infinite banking), blue only for the blue pill (home economics).
+   To undo, delete this block. */
+:root{--bb-ring:conic-gradient(from 0deg,#ff5f6d,#ffc371,#f5de3f,#47e0a0,#4facfe,#b16cea,#ff5f6d);--bb-glow:-6px -1px 14px -4px rgba(255,95,109,.6),0 -5px 14px -5px rgba(245,222,63,.6),6px -1px 14px -4px rgba(71,224,160,.55),6px 4px 14px -4px rgba(79,172,254,.6),-4px 5px 14px -4px rgba(177,108,234,.6);--bb-hover:-8px -2px 20px -3px rgba(255,95,109,.8),0 -7px 20px -4px rgba(245,222,63,.75),8px -2px 20px -3px rgba(71,224,160,.7),8px 6px 20px -3px rgba(79,172,254,.8),-6px 7px 20px -3px rgba(177,108,234,.8)}
+:is(.door.work,.pill.red,.wbtn.ghost,.door.design,.door.play,.pill.blue,.pill.ghost:not(#sheetClose),.wbtn:not(.ghost)){border:2px solid transparent!important;border-radius:999px!important;box-shadow:var(--bb-glow)!important;text-shadow:none!important;filter:none!important}
+:is(.door.work,.pill.red,.wbtn.ghost),:is(.door.work,.pill.red,.wbtn.ghost):hover{background:linear-gradient(#0b0b0b,#0b0b0b) padding-box,var(--bb-ring) border-box!important;color:#fff!important}
+:is(.door.design,.door.play,.pill.blue,.pill.ghost:not(#sheetClose),.wbtn:not(.ghost)),:is(.door.design,.door.play,.pill.blue,.pill.ghost:not(#sheetClose),.wbtn:not(.ghost)):hover{background:linear-gradient(#fff,#fff) padding-box,var(--bb-ring) border-box!important;color:#111!important}
+:is(.door.work,.pill.red,.wbtn.ghost,.door.design,.door.play,.pill.blue,.pill.ghost:not(#sheetClose),.wbtn:not(.ghost)):hover{box-shadow:var(--bb-hover)!important}
+:is(.door.work,.pill.red,.wbtn.ghost,.door.design,.door.play,.pill.blue,.pill.ghost:not(#sheetClose),.wbtn:not(.ghost)):focus-visible{outline:3px solid #fff!important;outline-offset:4px!important}
+:is(.door.work,.pill.red,.wbtn.ghost,.door.design,.door.play,.pill.blue,.pill.ghost:not(#sheetClose),.wbtn:not(.ghost)):is(:disabled,[aria-disabled="true"]){--bb-ring:linear-gradient(#9a9a9a,#9a9a9a);box-shadow:none!important;opacity:.55}
+@media (prefers-reduced-motion:reduce){:is(.door.work,.pill.red,.wbtn.ghost,.door.design,.door.play,.pill.blue,.pill.ghost:not(#sheetClose),.wbtn:not(.ghost)){transition:none!important}}
+/* end LM brand buttons v1 */
+</style>
 </head>
 <body>
 
